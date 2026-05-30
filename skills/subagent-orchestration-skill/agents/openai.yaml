@@ -1,0 +1,6 @@
+interface:
+  display_name: "Subagent Orchestration"
+  short_description: "Coordinate subagents, delegated workers, parallel reviews, and blocker convergence loops."
+  default_prompt: "Use the subagent orchestration skill to decide whether this task should be delegated, how to split the work, and how to aggregate evidence."
+policy:
+  allow_implicit_invocation: true

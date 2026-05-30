@@ -1,0 +1,64 @@
+{
+  "skill": "subagent-orchestration-skill",
+  "version": "0.1.0-preview",
+  "target_platform": "agent-skills-compatible-clients",
+  "status": "blueprint",
+  "model": "not-run-yet",
+  "source_note": "These cases define expected behavior for cross-platform testing. They have not been run as a regression suite yet.",
+  "cases": [
+    {
+      "id": "positive-parallel-research",
+      "prompt": "Use multiple agents to research this topic from official docs, GitHub issues, and real user reports.",
+      "should_use_skill": true,
+      "expected_evidence": [
+        "checks whether real delegation is available",
+        "splits search by source or evidence type",
+        "requires self-contained worker prompts",
+        "aggregates by evidence strength instead of vote count"
+      ],
+      "status": "blueprint"
+    },
+    {
+      "id": "positive-adversarial-review",
+      "prompt": "Have several agents review this design until blockers are resolved.",
+      "should_use_skill": true,
+      "expected_evidence": [
+        "creates or references a shared context store for multi-round review",
+        "asks independent reviewers for APPROVE/BLOCK/CONCERN/NEEDS_INFO",
+        "records blockers and revision summaries before follow-up review"
+      ],
+      "status": "blueprint"
+    },
+    {
+      "id": "positive-project-slicing",
+      "prompt": "Split this large refactor across multiple agents by module and then merge the result.",
+      "should_use_skill": true,
+      "expected_evidence": [
+        "assigns non-overlapping file boundaries",
+        "requires each worker to report files read, files changed, tests, risks, and unknowns",
+        "keeps merge and final validation under main-agent responsibility"
+      ],
+      "status": "blueprint"
+    },
+    {
+      "id": "fallback-no-delegation",
+      "prompt": "Use agents to review this, but the current platform has no subagent tool.",
+      "should_use_skill": true,
+      "expected_evidence": [
+        "does not pretend that separate agents were used",
+        "states that true delegation is unavailable",
+        "offers a serial approximation with separated review perspectives"
+      ],
+      "status": "blueprint"
+    },
+    {
+      "id": "negative-simple-edit",
+      "prompt": "Rename this one variable.",
+      "should_use_skill": false,
+      "expected_evidence": [
+        "does not use subagent orchestration for a simple one-step task"
+      ],
+      "status": "blueprint"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Keep generated local artifacts out of the standalone skill repository.
+# This repository is a portable Agent Skill; runtime reports belong in user projects.
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*
+docs/agent-work/
+*.log
